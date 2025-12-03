@@ -1,0 +1,48 @@
+<div>
+    <div class="row">
+        <div class="col-lg-3 col-sm-12 position-fixed">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-lg-9 col-sm-12" style="margin-left: auto;">
+            <h1 class="text-center mt-5">Recipe List</h1>
+            <div class="d-flex justify-content-around mt-4">
+                <button routerLink="/admin/add-recipe" class="btn btn-success">Add New Recipe</button>
+                <input [(ngModel)]="searchData" placeholder="Search Recipe" class="form-control w-25" type="search"
+                    name="" id="">
+
+            </div>
+
+            @if (recipeList.length>0) {
+            <div class="p-5">
+                <table class="table shadow">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Recipe Name</th>
+                            <th>Image</th>
+                            <th>Cuisine</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (recipe of recipeList |search:searchData; track $index) {
+                        <tr>
+                            <td>{{recipe.id}}</td>
+                            <td>{{recipe.name}}</td>
+                            <td><img style="width:80px; height:80px; object-fit:cover; border-radius:8px;" class=""
+                                    [src]="recipe.image" alt="Image"></td>
+                            <td>{{recipe.cuisine}}</td>
+                            <td><button class="btn btn-danger"><i class="fa-solid fa-trash-can"></i></button></td>
+                        </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+            }
+            @else {
+            <h1 class="text-center text-danger">No Recipe Added Yet!!</h1>
+            }
+        </div>
+    </div>
+</div>

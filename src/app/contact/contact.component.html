@@ -1,0 +1,62 @@
+<app-header></app-header>
+<div class="container bg-danger d-flex align-items-center justify-content-center flex-column" style="height: 400px;">
+    <div class="p-5 text-light text-center m-5">
+        <h1>Contact Us</h1>
+        <p class="text-center mt-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil dolore, illo repellat
+            unde eveniet laboriosam odio asperiores laudantium dolores ratione corrupti optio quasi, ullam, blanditiis
+            error. Illo quasi molestias voluptas? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Itaque sed
+            dicta at minima quae voluptate hic, deleniti totam recusandae suscipit sequi modi iste magnam, incidunt
+            autem. Nobis ea dolore magnam.</p>
+    </div>
+</div>
+<div class="container mt-5 my-5">
+    <div class="row">
+        <div class="col-lg-6 ">
+            <h3>Get In Touch</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur dolorum natus exercitationem sequi
+                corporis architecto magni soluta debitis delectus doloremque laudantium, velit consequuntur, ipsam in
+                voluptates odio iusto facere dolores.</p>
+            <h5><i class="fa-solid fa-location-crosshairs bg-success rounded text-light me-3 mt-3"></i>Address</h5>
+            <p class="ms-4">NYC 4567,PO Berlin</p>
+            <h5><i class="fa-solid fa-phone  bg-success rounded text-light me-3"></i>Phone Number</h5>
+            <p class="ms-4">9876543210</p>
+            <h5><i class="fa-solid fa-envelope bg-success rounded text-light me-3"></i>Email</h5>
+            <p class="ms-4">Cookpediagmail.com</p>
+            <hr>
+            <h5 class="my-4">Follow Us</h5>
+            <i class="fa-brands fa-facebook bg-success rounded text-light me-3"></i>
+            <i class="fa-brands fa-instagram bg-success rounded text-light me-3"></i>
+            <i class="fa-brands fa-twitter bg-success rounded text-light me-3"></i>
+            <i class="fa-brands fa-youtube bg-success rounded text-light me-3"></i>
+        </div>
+        <div class="col-lg-4 shadow rounded mt-5 ms-5 p-5">
+            <h3 class="text-center mt-3">Client Testimony</h3>
+            
+                <form [formGroup]="testimonyForm" (ngSubmit)="addTestimony()">
+                    <input formControlName="name" name="name" type="text" class="form-control mt-4 " placeholder="name">
+                    @if (testimonyForm.get('name')?.errors && testimonyForm.get('name')?.touched) {
+                        <p class="text-danger fw-bold mt-1">Invalid Name</p>
+                    }
+            <input formControlName="email" name="email"  type="text" class="form-control mt-4" placeholder="Email">
+            @if (testimonyForm.get('email')?.errors && testimonyForm.get('email')?.touched) {
+                        <p class="text-danger fw-bold mt-1">Invalid Email</p>
+                    }
+            <input formControlName="message" name="message" type="text" class="form-control mt-4 p-3" placeholder="Message">
+            @if (testimonyForm.get('message')?.errors && testimonyForm.get('message')?.touched) {
+                        <p class="text-danger fw-bold mt-1">Invalid Message</p>
+                    }
+            <p class="text-center mt-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero nesciunt earum
+                eveniet adipisci sit quo doloremque impedit eum voluptatibus ab accusamus!</p>
+            <form class="text-center mt-5">
+                <button type="button" (click)="addTestimony()" class="btn btn-success ">Submit</button>
+            </form>
+                </form>
+            
+
+        </div>
+        <div class="col-lg-2">
+
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

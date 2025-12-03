@@ -1,0 +1,55 @@
+<app-header></app-header>
+
+<div class="row">
+    <div class="col-lg-2"></div>
+    <div class="col-lg-4">
+        <div class="py-5">
+            <div class="card shadow">
+                <a class="navbar-brand text-dark fw-bold text-center p-5" routerLink=""><i
+                        class="fa-solid fa-graduation-cap text-warning me-2"></i>Cookpedia</a>
+                <div class="p-5 pt-0 py-5">
+                    <form [formGroup]="registerForm" (ngSubmit)="addRegister()">
+                        <input formControlName="name" name="name" type="text" class="form-control"
+                            placeholder="Username">
+                        @if (registerForm.get('name')?.errors&& registerForm.get('name')?.touched) {
+                        <p class="text-danger mt-2">Invalid Name</p>
+                        }
+
+                        <input formControlName="email" name="email" type="text" class="form-control mt-4"
+                            placeholder="E Mail">
+                        @if (registerForm.get('email')?.errors&& registerForm.get('email')?.touched) {
+                        <p class="text-danger mt-2">Invalid Email</p>
+                        }
+
+                        <input formControlName="password" name="password" type="password" class="form-control mt-4"
+                            placeholder="Password">
+                        @if (registerForm.get('password')?.errors&& registerForm.get('password')?.touched) {
+                        <p class="text-danger mt-2">Invalid Password</p>
+                        }
+
+                        <button (click)="addRegister()" class="btn btn-success form-control mt-4">Login</button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 text-center mt-5 py-5">
+        <h2 class="fw-bold">Create New</h2>
+        <h2 class="fw-bold me-5">Account</h2>
+        <h5 class="fw-bold">What you will get?</h5>
+        <div class="p-5">
+            <ul>
+                <li>Different Recipes</li>
+                <li>Easy way to Make Recipes</li>
+                <li>Save your Favorite Recipes</li>
+                <li>Download your Recipes</li>
+            </ul>
+        </div>
+
+    </div>
+    <div class="col-lg-2"></div>
+
+</div>
+
+<app-footer></app-footer>

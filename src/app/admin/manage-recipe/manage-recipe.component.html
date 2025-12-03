@@ -1,0 +1,67 @@
+<div>
+    <div class="row">
+        <div class="col-lg-3" style="position: fixed;">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-lg-9" style="margin-left: 25%;">
+            <h1 class="text-center mt-5">Add Recipe</h1>
+            <div class="mt-5 shadow p-5 m-5">
+                <div class="d-flex">
+                    <input placeholder="Recipe Name" class="form-control me-4" type="text" name="" id="">
+                    <input placeholder="Cooking Time (Minutes)" class="form-control " type="text" name="" id="">
+                </div>
+                <div class="d-flex my-4">
+                    <input placeholder="Preparation Time (Minutes)" class="form-control me-4" type="text" name="" id="">
+                    <input placeholder="Servings " class="form-control " type="text" name="" id="">
+                </div>
+                <div class="d-flex mb-4">
+                    <input placeholder="Image URL" class="form-control me-4" type="text" name="" id="">
+                    <input placeholder="Calories per Servings" class="form-control " type="text" name="" id="">
+                </div>
+                <div class="d-flex">
+                    <div class="w-50">
+                        <span>
+                            <p class="text-center mb-0">Choose Cuisine Type</p>
+                            <select class="form-control" name="" id="">
+                                <option value="" selected disabled>-- Select Cuisine --</option>
+
+
+                                <option class="form-control" value=""></option>
+                            </select>
+                        </span>
+                    </div>
+                    <div class="w-50 ms-4">
+                        <p class="text-center mb-0">Choose Mode of Cooking</p>
+                        <select class="form-control" name="" id="">
+                            <option value="" selected disabled>-- Select Difficulty --</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex">
+                    <div class="w-50 d-flex">
+                        <textarea placeholder="Ingredients" class="form-control my-4 w-100" name="" id=""></textarea>
+                        <button class="btn btn-success h-50 mt-4 ms-3"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="w-50 d-flex">
+                        <textarea placeholder="Instructions" class="form-control my-4 w-100 ms-3" name=""
+                            id=""></textarea>
+                        <button class="btn btn-success h-50 mt-4 ms-3"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+
+                </div>
+                <div>
+                    <input class="w-100 form-control text-center" placeholder="Meal Type" type="text" name="" id="">
+                </div>
+
+                <div class="text-center my-5">
+                    <button class="btn btn-success">Add Recipe</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

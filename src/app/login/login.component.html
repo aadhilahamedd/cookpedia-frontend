@@ -1,0 +1,30 @@
+<app-header></app-header>
+
+<div class="row">
+    <div class="col-lg-4"></div>
+    <div class="col-lg-4">
+        <div class="py-5">
+            <div class="text-center mt- pt-3 py-5">
+                <h3>Login</h3>
+                <p>More than 100 plus Recipes from around the world</p>
+            </div>
+            <div class="card shadow">
+                <a class="navbar-brand text-dark fw-bold text-center p-5" routerLink=""><i
+                        class="fa-solid fa-graduation-cap text-warning me-2"></i>Cookpedia</a>
+                <div class="p-5 pt-0 py-5">
+                    <form [formGroup]="loginForm" (ngSubmit)="addLogin()">
+                        <input formControlName="email" name="email" type="text" class="form-control" placeholder="E Mail">
+                        <input formControlName="password" name="password" type="password" class="form-control mt-4" placeholder="Password">
+                        <button (click)="addLogin()" class="btn btn-success form-control mt-4">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4"></div>
+
+</div>
+
+
+
+<app-footer></app-footer>

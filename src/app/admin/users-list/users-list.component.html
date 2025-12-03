@@ -1,0 +1,37 @@
+<div>
+    <div class="row">
+        <div class="col-lg-3" style="position: fixed;">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-lg-9" style="margin-left: 25%;">
+            <h1 class="text-center mt-5">Users List</h1>
+            @if (userDetails.length>0) {
+            <div class="m-5 p-3 shadow">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>SI No</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (user of userDetails; track $index) {
+                        <tr>
+                            <td>{{$index+1}}</td>
+                            <td>{{user.name}}</td>
+                            <td>{{user.email}}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+            @else {
+            <h1 class="text-center text-danger">No Users</h1>
+            }
+
+
+        </div>
+    </div>
+</div>

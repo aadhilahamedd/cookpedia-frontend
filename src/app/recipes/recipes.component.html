@@ -1,0 +1,68 @@
+<app-header></app-header>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-3">
+            <h2>Filter</h2>
+            <div class="mt-5 my-5">
+                <button (click)="getRecipe()" class="btn">All</button>
+                <br>
+                <button class="btn dropdown-toggle" data-bs-toggle="collapse" href="#cusine" role="button"
+                    aria-expanded="false" aria-controls="cusine">
+                    Cusine Type
+                </button>
+                <div class="collapse" id="cusine">
+                    @for(cuisine of cuisineArray;track $index){
+                    <button (click)="filterRecipe('cuisine',cuisine)" class="btn">{{cuisine}}</button>
+                    }
+                </div>
+                <br>
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Meal Type
+                </button>
+
+                <div class="collapse" id="collapseExample">
+                    @for(meal of mealType;track $index){
+                    <button (click)="filterRecipe('mealType',meal)" class="btn">Meal</button>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="d-flex align-items-center justify-content-between">
+                <h2>All Recipes</h2>
+                <input [(ngModel)]="searchData" type="text" class="form-control " placeholder="search by recipe name"
+                    style="width: 400px;">
+            </div>
+            <div class="row">
+                @if(allRecipe.length>0){
+                <div>
+                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+                </div>
+                @for(recipe of allRecipe | search:searchData | paginate:{itemsPerPage:9,currentPage:p};track $index){
+                <div class="mt-5 col-lg-4">
+                    <img (click)="viewRecipe(recipe.id)" class="img-fluid rounded" [src]="recipe.image" alt=""
+                        style="width: 250px;">
+                    <h3 class="mt-3 card-title">{{recipe.name}}</h3>
+                    <p class="cart-text">Cuisine Type:{{recipe.cuisine}}</p>
+                </div>
+                }
+                }
+                @else {
+                <h1 class="text-center text-danger">No Recipe found</h1>
+                }
+                @if ((allRecipe|search:searchData).length==0) {
+                <h1 class="text-center text-danger">No Recipe Found</h1>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<app-footer></app-footer>

@@ -1,0 +1,22 @@
+<app-header></app-header>
+
+<div class="container bg-success d-flex align-items-center justify-content-center" style="height: 150px;">
+    <h2 class="text-warning">Recipe Collection!!!</h2>
+    @if(savedRecipe.length>0){
+        <div class="row">
+        @for (recipe of savedRecipe; track $index){
+            <div class="col-lg-3">
+                <img [routerLink]="['/view-recipe',recipe.recipeId]" class="img-fluid" [src]="recipe.image" alt="">
+                <h4 class="text-center">{{recipe.name}}</h4>
+        </div>
+        }
+        
+    </div>
+    }
+    @else{
+        <h1 class="my-5 text-danger text-center">No Recipe added yet</h1>
+    }
+    
+</div>
+
+<app-footer></app-footer>

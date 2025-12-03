@@ -1,0 +1,86 @@
+<app-header></app-header>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="">
+                <a href="">Back To All Recipe Page</a>
+            </div>
+            <img class="img-fluid mt-4"
+                [src]="recipeDetails.image"
+                alt="" style="width: 100%; height: 500px;">
+            <div class="d-flex align-items-center justify-content-between mt-4">
+                <button class="btn btn-success" (click)="downloadRecipe()">Download The Recipe</button>
+                <Button class="btn btn-primary" (click)="saveRecipe()">Save The Recipe</Button>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="fw-bold ">{{recipeDetails.name}}</h2>
+            <div>
+                <div class="d-flex align-items-center justify-content-between fw-bold mt-4">
+                    <p>Cuisine: {{recipeDetails.cuisine}}</p>
+                    <p>Serving: {{recipeDetails.serving}}</p>
+                    <p>Mode of cooking: {{recipeDetails.difficulty}}</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between fw-bold mt-3">
+                    <img src="https://static.vecteezy.com/system/resources/previews/000/349/744/non_2x/vector-clock-icon.jpg"
+                        alt="" class="img-fluid" style="width: 125px;">
+                    <img src="https://static.vecteezy.com/system/resources/previews/067/770/959/non_2x/fast-prepare-meal-cooking-time-icon-timer-cook-food-pan-with-clock-flat-illustration-vector.jpg"
+                        alt="" class="img-fluid" style="width: 150px;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGb9IHHOrm0qLLnnc7oDfu_toZkzjOhClFSg&s"
+                        alt="" class="img-fluid" style="width: 100px;">
+                </div>
+                <div class="d-flex align-items-center justify-content-between fw-bold ">
+                    <p>Preparation Time</p>
+                    <p>Cooking Time</p>
+                    <p>Calorie per Serving</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between fw-bold">
+                    <p class="ms-4"><span class="text-success">{{recipeDetails.PrepTimeMinutes}}</span> Minuts</p>
+                    <p class="me-5"><span class="text-success">{{recipeDetails.cookTimeMinutes}}</span> Minuts</p>
+                    <p class="me-5 text-success">{{recipeDetails.caloriesPerServing}}</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="fw-bold">Ingredients Needed</h3>
+                <ol>
+                    @for(item of recipeDetails.ingredients; track $index){
+                        <li>{{item}}</li>
+                    }
+                </ol>
+                <h3 class="fw-bold">Cooking Instruction</h3>
+                <ol>
+                    @for (item of recipeDetails.instructions; track $index) {
+                        <li>{{item}}</li>
+                    }
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mt-2 my-5">
+    <h3 class="fw-bold">Related Recipes</h3>
+    @if(relatedRecipe.length>0) {
+        <div class="row">
+            @for (item of relatedRecipe; track $index){
+                <div class="col-lg-3">
+                    <a [routerLink]="['/view-recipe',item._id]">
+                        <img [src]="item.image" alt="" style="width: 200px;">
+                    </a>
+                    <p class="fw-bold">{{item.name}}</p>
+                </div>
+            }
+      
+
+    </div>
+    }
+    @else {
+        <h1 class="text-danger fw-bold mt-3">No Recipe Found!</h1>
+    }
+</div>
+
+
+
+
+
+
+<app-footer></app-footer>

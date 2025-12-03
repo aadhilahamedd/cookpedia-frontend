@@ -1,0 +1,61 @@
+<div>
+    <div class="row">
+        <div class="col-lg-3" style="position: fixed;">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-lg-9" style="margin-left: 25%;">
+            <h1 class="text-center mt-5">Feedback List</h1>
+            @if (feedback.length>0) {
+            <div class="m-1 p-3">
+                <table class="table  shadow p-4">
+                    <thead>
+                        <tr>
+                            <th>SI No</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    @for (item of feedback; track $index) {
+                    <tbody>
+                        <tr>
+                            <td>{{$index+1}}</td>
+                            <td>{{item.name}}</td>
+                            <td>{{item.email}}</td>
+                            <td>{{item.message}}</td>
+                            <td>
+                                @if (item.status=='Pending') {
+                                <button (click)="updateFeedbackStatus(item._id,'Rejected')" class="btn btn-danger"><i
+                                        class="fa-solid fa-x"></i></button>
+                                <button (click)="updateFeedbackStatus(item._id,'Approved')"
+                                    class="btn btn-success ms-2"><i class="fa-solid fa-check"></i></button>
+
+                                }
+                                @else if (item.status=='Approved') {
+                                <button (click)="updateFeedbackStatus(item._id,'Rejected')"
+                                    class="btn btn-success">Approved</button>
+
+                                }
+                                @else if (item.status=='Rejected') {
+                                <button (click)="updateFeedbackStatus(item._id,'Approved')"
+                                    class="btn btn-danger">Rejected</button>
+
+                                }
+
+
+                            </td>
+                        </tr>
+                    </tbody>
+                    }
+
+                </table>
+            </div>
+            }
+            @else {
+            <h1 class="text-center text-danger">No Feedbacks</h1>
+            }
+
+        </div>
+    </div>
+</div>

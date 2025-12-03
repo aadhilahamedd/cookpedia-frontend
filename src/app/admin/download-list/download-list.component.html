@@ -1,0 +1,39 @@
+<div>
+    <div class="row">
+        <div class="col-lg-3 col-sm-12" style="position: sticky;">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-lg-9 col-sm-12" style="margin-left: auto;">
+            <h1 class="text-center mt-5 ">Download List</h1>
+            @if (downloadHistory.length>0) {
+            <div class="m-5 p-3">
+                <table class="table  shadow">
+                    <thead>
+                        <tr>
+                            <th>SI No</th>
+                            <th>Recipe Name</th>
+                            <th>Cuisine</th>
+                            <th>Download Count</th>
+                        </tr>
+                    </thead>
+                    @for (recipe of downloadHistory; track $index) {
+                    <tbody>
+                        <tr>
+                            <td>{{$index+1}}</td>
+                            <td>{{recipe.name}}</td>
+                            <td>{{recipe.recipeCuisine}}</td>
+                            <td class="ps-5">{{recipe.count}}</td>
+                        </tr>
+                    </tbody>
+                    }
+
+                </table>
+            </div>
+            }
+            @else {
+            <h1 class="text-center text-danger">No Downloads</h1>
+            }
+
+        </div>
+    </div>
+</div>

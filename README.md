@@ -25,3 +25,10 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+-Route Guard in angular
+    -used to protect route from unauthorized access. it controls navigation to a route based on whether the user in authenticated or not
+    -canActivated:it helps to determining whether a route can be activated or not based on a condition
+    -to add guards to angular:ng g g folder_name/guard_name
